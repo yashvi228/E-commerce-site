@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous"> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+        
+  </head>
+    <title>Yashora</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .header {
+            background-color: #000000 !important;
+        }
+
+        .w_100 {
+            width: 100%;
+            float: left;
+        }
+
+        .heading {
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+        }
+
+        .heading .title {
+            width: 90%;
+            font-size: 26px;
+        }
+
+        .heading .icon {
+            width: 10%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        .main_menu {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            align-items: center;
+        }
+
+        .main_menu .main_link {
+            padding: 30px 15px;
+            position: relative;
+        }
+
+        .main_menu .main_link a {
+            text-decoration: none;
+            text-transform: uppercase;
+            color: white;
+            font-size: 20px;
+        }
+
+        .footer_bg {
+            background: #121111;
+        }
+
+        .footer_spacing {
+            padding-bottom: 100px;
+        }
+
+        .footer_spacing li {
+            margin-bottom: 10px;
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .w_20 {
+            width: 20%;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            padding: 20px;
+        }
+
+        .w_25 {
+            width: 25%;
+            float: left;
+        }
+
+        .w_30 {
+            width: 30%;
+            float: left;
+        }
+
+        .w_50 {
+            width: 50%;
+            float: left;
+        }
+
+        .listing_style {
+            padding: 30px;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        .listing_style li {
+            color: aliceblue;
+            margin-bottom: 15px;
+        }
+
+        .section-spacing:not(.section-spacing--padded) {
+            margin-block-start: calc(var(--section-vertical-spacing-override, var(--section-vertical-spacing)) + var(--section-vertical-spacing-block-start-compensation, 0px));
+            margin-block-end: var(--section-vertical-spacing-override, var(--section-vertical-spacing));
+        }
+
+        .img {
+            width: 100%;
+            height: auto;
+        }
+
+        .image {
+            display: flex;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .text_box {
+            display: flex;
+            justify-content: center;
+        }
+
+        .text {
+            padding: 10px;
+            margin-top: 30px;
+            font-size: 40px;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        .section-square {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .section-square .w_50 {
+            padding: 20px;
+        }
+
+        .section-square .w_50 img {
+            width: 50%;
+            height: auto;
+            border-radius: 30px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+            margin-top: 20px;
+        }
+
+        .para {
+            font-size: 25px;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        h5 {
+            padding: 10px;
+            margin-top: 100px;
+        }
+
+        .Text {
+            padding: 50px;
+            text-align: center;
+            font-size: 50px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+        }
+        .title{
+            display: flex;
+            justify-content: center;
+            padding-left: 100px;
+        }
+        .fa-solid, .fas{
+            color: aliceblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="w_100 header">
+            <div class="heading">
+                <div class="title">Yashora</div>
+                <div class="icon">
+                    <a href="{% url 'login' %}">   <i class="fa-solid fa-user"></i></a>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="{% url 'cart' %}"><i class="fa-solid fa-cart-shopping"></i></a>
+                
+                </div>
+            </div>
+
+            <div class="w_100">
+                <div class="menu">
+                    <ul class="main_menu">
+                        <li class="main_link"><a href="#">NEW ARRIVALS</a></li>
+                        <li class="main_link"><a href="{% url 'tops' %}" target="_blank">TOPS</a></li>
+                        <li class="main_link"><a href="#">BOTTOMS</a></li>
+                        <li class="main_link"><a href="#">CO-ORDS</a></li>
+                        <li class="main_link"><a href="#">ABOUT US</a></li>
+                        <li class="main_link"><a href="#">CONTACT US</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="section_spacing ">
+            <div class="Text">
+                      New Drops
+            </div>
+      
+            <div class="owl-carousel owl-theme">
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_f8d49ec34c8a4f95890362cc7a53f89b~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_f8d49ec34c8a4f95890362cc7a53f89b~mv2.jpg"></div>
+        <div class="item"> <img src="https://static.wixstatic.com/media/c837a6_8ea5cc0a06664ef6a3c1cf64e1cb5a27~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_8ea5cc0a06664ef6a3c1cf64e1cb5a27~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_ce32dd298b274ba280efa267e075be21~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_ce32dd298b274ba280efa267e075be21~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_2308b08ad22c4e4aa919906536a1b5d1~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_2308b08ad22c4e4aa919906536a1b5d1~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_6a83893e75e048b3a61c7a8711b93da3~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_6a83893e75e048b3a61c7a8711b93da3~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_944cb31b5c7d4659b7a0c6612b4df573~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_944cb31b5c7d4659b7a0c6612b4df573~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_fd300737ecf3406b83fd9be5d67463e4~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_fd300737ecf3406b83fd9be5d67463e4~mv2.jpg"></div>
+        <div class="item"><img src="https://static.wixstatic.com/media/c837a6_0ab9ff5bbc6f41a5b2dffae389cfb2b7~mv2.jpg/v1/fill/w_376,h_501,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_0ab9ff5bbc6f41a5b2dffae389cfb2b7~mv2.jpg"></div>
+
+       </div>
+    
+</div>
+     </div>
+    </section>
+
+    <section>
+        <div class="section-spacing">
+            <div class="section-square">
+                <div class="w_100">
+                    <div class="w_25">
+                        <div class="logo">
+                            <img src="https://cmsimages.shoppersstop.com/Super_Kids_Gift_Card_logo_web_b1753e9ea3/Super_Kids_Gift_Card_logo_web_b1753e9ea3.png">
+                        </div>
+                        
+                    </div>
+                    <div class="w_25">
+                        <div class="image">
+                            <img  src="https://cmsimages.shoppersstop.com/Mens_web_3b64f0284e/Mens_web_3b64f0284e.png">
+                        </div>
+                    </div>
+                    <div class="w_25">
+                        <div class="image">
+                            <img src="https://cmsimages.shoppersstop.com/Women_web_29826640c8/Women_web_29826640c8.png">
+                        </div>
+                    </div>
+                    <div class="w_25">
+                        <div class="image">
+                            <img src="https://cmsimages.shoppersstop.com/Kids_web_a6afefe94a/Kids_web_a6afefe94a.png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section>
+    <div class="section-spacing">
+        <div class="section-square">
+            <div class="w_100">
+            <div class="w_50">
+                <div class="image">
+                    <img class="img" src="https://images.pexels.com/photos/1020370/pexels-photo-1020370.jpeg?auto=compress&cs=tinysrgb&w=600">
+                </div>
+            </div>
+
+            <div class="w_30">
+                <h5>Dokarh</h5>
+                <div class="text">
+                    <h6>Free Spirit Retro Tee</h6>
+                </div>
+                <div class="para">
+                    Live boldly with the Free Spirit Retro Tee—vintage-inspired design meets modern comfort for your next adventure.
+                </div>
+                <div class="button-group">
+                <button>  <a class="button listing_style" href="#">Shop Now</a></button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+ <section >
+        <div class="section-spacing">
+  <img  src="//dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=2499" alt="" srcset="//dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=200 200w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=300 300w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=400 400w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=500 500w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=600 600w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=700 700w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=800 800w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=900 900w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=1000 1000w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=1200 1200w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=1400 1400w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=1600 1600w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=1800 1800w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=2000 2000w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=2200 2200w, //dokarh.com/cdn/shop/files/Dokarh_flagship.png?v=1742823861&amp;width=2400 2400w"            >
+        </div>
+
+</section>
+
+    <footer class="footer_spacing footer_bg">
+        <!-- <div class="container"> -->
+            <div class="row">
+                <div class="w_20">
+                   <div class="footer_box">
+                    <ul class="listing_style">
+                        <li>
+                            Customer Care
+                        </li>
+                        <li>
+                            Email : yashora@gmail.com
+                        </li>
+                        <li>
+                            Timing: 11:00 AM to 7:00 PM
+                        </li>
+                    </ul>
+
+                   </div>
+                </div>
+                <div class="w_20">
+                    <ul class="listing_style">
+                        <li>More Info</li>
+                        <li> about-us </li>
+                        <li>Privacy Policy </li>
+                        <li>Refund Policy </li>
+                        <li>terms of Service </li>
+                        <li>Shipping Policy </li>
+                        <li>Contact Information</li>
+                    </ul>
+                    
+                </div>
+                <div class="w_20">
+                        <ul class="listing_style">
+                                <li>INFO</li>
+                                <li>About Us</li>
+                                <li>FAQ's</li>
+                                <li>CONTACT US</li>
+                        </ul>
+                    
+                </div>
+                <div class="w_20">
+                        <ul class="listing_style">
+                                <li>Address</li>
+                                <li>GROUND FLOOR, FIRST FLOOR, SECOND FLOOR, R.S.NO-52/5, PAIKI 285, PIPLOD
+                                     Surat, Gujarat, 395007</li>
+                        </ul>
+                    
+                </div>
+                <div class="w_20">
+                    <ul class="listing_style">
+                        <li>Sign up to our newsletter to receive exclusive offers.</li>
+                        <input type="email" placeholder="Enter Your Email">
+                        <li>Subscribe</li>
+                        </ul>
+                </div>
+            </div>
+    </footer>
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+ 
+  <script>
+    $(document).ready(function () {
+      $('.owl-carousel').owlCarousel({
+        items: 3,
+        margin: 10,
+        nav: true,
+        dots: false,
+        autoplay: true,
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 4
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

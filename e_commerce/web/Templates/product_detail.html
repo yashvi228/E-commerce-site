@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+    <style>
+        .product-container 
+        {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 40px;
+        }
+        .product-image 
+        {
+            flex: 1;
+        }
+        .product-image img
+         {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .product-info 
+        {
+            flex: 1;
+        }
+        .product-title
+         {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .product-price 
+        {
+            font-size: 1.8rem;
+            color: #e44d2e;
+            margin-bottom: 30px;
+        }
+        .product-description 
+        {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .add-to-cart 
+        {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .add-to-cart:hover 
+        {
+            background: #333;
+        }
+        .back-button 
+        {
+            display: inline-block;
+            margin-top: 30px;
+            color: #000;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="product-container">
+        <div class="product-image">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        </div>
+        
+        <div class="product-info">
+            <h1 class="product-title">{{ product.name }}</h1>
+            <p class="product-price">₹{{ product.price }}</p>
+            <p class="product-description">{{ product.description }}</p>
+            
+            <form action="#" method="post">
+                {% csrf_token %}
+                <button type="submit" class="add-to-cart">Add to Cart</button>
+            </form>
+            
+            <a href="{% url 'tops' %}" class="back-button">← Back to Products</a>
+        </div>
+    </div>
+    <form action="{% url 'add_to_cart' product.id %}" method="post">
+        {% csrf_token %}
+        <!-- <button type="submit" class="add-to-cart">Add to Cart</button> -->
+    </form>
+
+</body>
+</html>
